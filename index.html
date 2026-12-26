@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>茶洽 cha² @ Kota Damansara — Online Order Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #E3D625;
+      --cream: #FAFAD8;
+      --sand: #CAC5A0;
+      --olive: #6C6953;
+      --terracotta: #E07A5F;
+      --sage: #8FB996;
+      --rust: #A44A3F;
+      --charcoal: #2E2E2E;
+      --teal: #4F7C74;
+      --duitnow: #ED2E67;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+      --font-head: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      padding: 10px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      min-height: 100%;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 2px solid var(--sand);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(46,46,46,0.08);
+    }
+    .hero {
+      background: var(--yellow);
+      padding: 18px 16px;
+      border-bottom: 2px solid var(--sand);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--charcoal);
+    }
+    .hero p {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .sub-bar {
+      background: var(--charcoal);
+      color: var(--cream);
+      font-size: 11.5px;
+      padding: 8px 16px;
+    }
+    .content { padding: 16px; }
+    .menu-banner {
+      background: var(--cream);
+      border: 1.5px solid var(--sand);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-menu {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 16px;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 2px solid var(--rust);
+      white-space: nowrap;
+    }
+    .section-title {
+      background: var(--olive);
+      color: #FFFFFF;
+      font-family: var(--font-head);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 18px 0 12px;
+    }
+    .field { margin-bottom: 12px; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .label-row label { margin-bottom: 0; }
+    .btn-quick {
+      background: var(--cream);
+      color: var(--charcoal);
+      border: 1px solid var(--olive);
+      border-radius: 7px;
+      font-family: var(--font-head);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      min-height: 32px;
+      cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1.15fr 1.15fr 0.85fr; gap: 12px; }
+    .address-card {
+      background: #FFFDF0;
+      border: 1.5px solid var(--sand);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .address-card-title {
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--olive);
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--charcoal);
+    }
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--sand);
+      border-radius: 8px;
+      background: #FFFDF0;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--charcoal);
+    }
+    textarea { min-height: 68px; }
+    .address-card input, .address-card select { background: #FFFFFF; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--olive); }
+    .items-header {
+      display: grid;
+      grid-template-columns: 1.4fr 124px 1.1fr 44px;
+      gap: 8px;
+      background: var(--charcoal);
+      color: var(--cream);
+      font-family: var(--font-head);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 8px 8px 0 0;
+    }
+    .item-block {
+      background: #FFFFFF;
+      border: 1.5px solid var(--sand);
+      border-top: none;
+      padding: 10px;
+    }
+    .item-block:last-child {
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 10px;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: 1.4fr 124px 1.1fr 44px;
+      gap: 8px;
+      align-items: center;
+    }
+    .qty-box { display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .btn-qty {
+      width: 36px; min-width: 36px; height: 42px;
+      border-radius: 8px; border: 1.5px solid var(--sand);
+      background: var(--cream); color: var(--charcoal);
+      font-weight: 800; font-size: 17px; cursor: pointer;
+    }
+    .item-qty { text-align: center; padding: 8px 4px; width: 44px; min-width: 44px; }
+    .item-hint { font-size: 11.5px; color: var(--olive); margin-top: 6px; padding-left: 2px; }
+    .btn-remove {
+      background: #FAD2D2; color: var(--rust); border: 1.5px solid #E59898;
+      border-radius: 8px; width: 100%; height: 42px; font-weight: 800; cursor: pointer;
+    }
+    .btn-add {
+      background: var(--cream); color: var(--charcoal); border: 1.5px dashed var(--olive);
+      padding: 12px 14px; min-height: 44px; border-radius: 8px; font-weight: 700;
+      cursor: pointer; width: 100%; margin-top: 4px;
+    }
+    .summary-box {
+      background: var(--cream); border: 1.5px solid var(--sand);
+      border-radius: 12px; padding: 14px; margin-top: 16px;
+    }
+    .subtotal-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-head); font-size: 16px; font-weight: 800; margin-bottom: 10px;
+    }
+    .promo-pill {
+      background: var(--sage); color: var(--charcoal); padding: 10px 12px;
+      border-radius: 8px; font-size: 12.5px; font-weight: 700; border: 1px solid var(--teal);
+    }
+    .policy-box {
+      background: #FFFFFF; border: 1.5px solid var(--sand);
+      border-radius: 10px; padding: 12px 14px; margin-top: 14px; font-size: 12.5px;
+    }
+    .policy-box strong { display: block; color: var(--olive); font-family: var(--font-head); margin-bottom: 4px; }
+    .payment-card {
+      background: var(--cream); border: 1.5px solid var(--sand);
+      border-radius: 12px; padding: 14px; margin-top: 10px; font-size: 13.5px;
+    }
+    .btn-qr-link {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; min-height: 46px; background: var(--duitnow); color: #FFFFFF;
+      text-decoration: none; font-family: var(--font-head); font-size: 13px; font-weight: 800;
+      padding: 12px 14px; border-radius: 10px; border: 2px solid #B81D4B; margin-bottom: 12px;
+    }
+    .bank-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+    .btn-copy {
+      background: var(--olive); color: #FFFFFF; border: none;
+      font-family: var(--font-head); font-size: 11.5px; font-weight: 700;
+      padding: 8px 12px; min-height: 36px; border-radius: 7px; cursor: pointer;
+    }
+    .btn-whatsapp {
+      display: block; width: 100%; min-height: 52px; background: var(--yellow);
+      color: var(--charcoal); font-family: var(--font-head); font-size: 14px; font-weight: 800;
+      text-align: center; padding: 15px 14px; border-radius: 12px;
+      border: 2.5px solid var(--charcoal); margin-top: 18px; cursor: pointer;
+    }
+    .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--olive); }
+    .wa-fallback {
+      display: none; margin-top: 12px; padding: 14px; background: #E8F8EC;
+      border: 2px solid #25D366; border-radius: 12px; text-align: center;
+    }
+    .wa-fallback a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      margin-top: 8px; background: #25D366; color: #FFFFFF; text-decoration: none;
+      font-family: var(--font-head); font-size: 13.5px; font-weight: 800; padding: 10px 18px; border-radius: 8px;
+    }
+    .footer {
+      background: var(--charcoal); color: var(--yellow); text-align: center;
+      font-size: 11.5px; font-weight: 600; padding: 12px;
+      border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;
+    }
+    @media (max-width: 640px) {
+      html, body { padding: 6px; }
+      .content { padding: 12px; }
+      .menu-banner { flex-direction: column; align-items: stretch; }
+      .btn-menu { width: 100%; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+      .items-header { display: none; }
+      .item-block { border: 1.5px solid var(--sand); border-radius: 12px !important; margin-bottom: 10px; padding: 12px; background: #FFFDF8; }
+      .item-row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+      .item-mobile-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .btn-remove { width: auto; padding: 0 14px; }
+      .btn-remove::after { content: " Remove"; font-size: 13px; font-weight: 700; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>茶洽 cha² @ Kota Damansara</h1>
+      <p>Creating sweet moments, connecting people • Online Order Form</p>
+    </div>
+    <div class="sub-bar">47-2, Jalan PJU 5/10, Dataran Sunway, Kota Damansara • Daily 11:00 am – 2:00 am (Last order 1:30 am)</div>
+
+    <div class="content">
+      <div class="menu-banner">
+        <span style="font-size:13px;font-weight:700;">Browse our full bingsu, waffle &amp; gelato menu first</span>
+        <a class="btn-menu" id="pdfMenuLink" href="https://drive.google.com/drive/folders/17DLecAQYZrSHnIj7TaDBvadSkT1e-hfO" target="_blank" rel="noopener noreferrer">OPEN PDF MENU</a>
+      </div>
+
+      <div class="section-title">1. YOUR DETAILS &amp; DELIVERY / PICKUP OPTION</div>
+      <div class="field">
+        <label for="custName">Your Name *</label>
+        <input type="text" id="custName" autocomplete="name" placeholder="e.g. Aina Sofea">
+      </div>
+      <div class="field">
+        <label for="custPhone">WhatsApp / Phone No. *</label>
+        <input type="tel" id="custPhone" autocomplete="tel" placeholder="e.g. 012-3456789">
+      </div>
+      <div class="field">
+        <label for="orderMethod">Order Method *</label>
+        <select id="orderMethod" onchange="recalc()">
+          <option value="Delivery (3rd-Party Rider)">Delivery (3rd-Party Rider)</option>
+          <option value="Self-Pickup @ Kota Damansara">Self-Pickup @ Kota Damansara</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="label-row">
+            <label for="orderDate">Preferred Date *</label>
+            <button type="button" class="btn-quick" onclick="setToday()">Today</button>
+          </div>
+          <input type="date" id="orderDate">
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="orderTimeSlot">Preferred Time *</label>
+            <button type="button" class="btn-quick" onclick="setNow()">Now</button>
+          </div>
+          <input type="time" id="orderTimeSlot" value="15:00">
+        </div>
+      </div>
+
+      <div class="address-card" id="addressGroup">
+        <div class="address-card-title">DELIVERY ADDRESS (MANDATORY FOR DELIVERY)</div>
+        <div class="field">
+          <label for="addrLine1">Address Line 1 *</label>
+          <input type="text" id="addrLine1" autocomplete="address-line1" placeholder="House / Unit / Lot No. &amp; Street Name">
+        </div>
+        <div class="field">
+          <label for="addrLine2">Address Line 2 (Optional)</label>
+          <input type="text" id="addrLine2" autocomplete="address-line2" placeholder="Condo / Apartment / Building / Taman">
+        </div>
+        <div class="grid-3">
+          <div class="field" style="margin-bottom:0;">
+            <label for="addrCity">City / Town *</label>
+            <input type="text" id="addrCity" autocomplete="address-level2" placeholder="e.g. Petaling Jaya">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="addrState">State *</label>
+            <select id="addrState" autocomplete="address-level1">
+              <option value="">-- Select State --</option>
+              <option value="Selangor" selected>Selangor</option>
+              <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+              <option value="W.P. Putrajaya">W.P. Putrajaya</option>
+              <option value="Johor">Johor</option>
+              <option value="Kedah">Kedah</option>
+              <option value="Kelantan">Kelantan</option>
+              <option value="Melaka">Melaka</option>
+              <option value="Negeri Sembilan">Negeri Sembilan</option>
+              <option value="Pahang">Pahang</option>
+              <option value="Penang">Penang</option>
+              <option value="Perak">Perak</option>
+              <option value="Perlis">Perlis</option>
+              <option value="Sabah">Sabah</option>
+              <option value="Sarawak">Sarawak</option>
+              <option value="Terengganu">Terengganu</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="addrPostcode">Postcode *</label>
+            <input type="text" id="addrPostcode" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="e.g. 47810">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">2. SELECT YOUR DESSERTS &amp; DRINKS</div>
+      <div class="items-header">
+        <div>Menu Item</div>
+        <div style="text-align:center;">Qty</div>
+        <div>Special Request / Toppings</div>
+        <div style="text-align:center;">Del</div>
+      </div>
+      <div id="itemsContainer"></div>
+      <button type="button" class="btn-add" onclick="addItemRow()">+ Add Another Item</button>
+
+      <div class="field" style="margin-top:14px;">
+        <label for="orderNotes">General Order Notes (Cutlery / Packaging / Delivery Instructions)</label>
+        <input type="text" id="orderNotes" placeholder="Optional overall order notes">
+      </div>
+
+      <div class="summary-box">
+        <div class="subtotal-row">
+          <span>Order Subtotal (Items)</span>
+          <span id="subtotalDisplay">RM 0.00</span>
+        </div>
+        <div class="promo-pill" id="promoBanner"></div>
+      </div>
+
+      <div class="policy-box">
+        <strong>DELIVERY POLICY &amp; TERMS</strong>
+        - Delivery is fulfilled via 3rd-party courier partners (<b>Lalamove / GrabExpress</b>) from Cha Cha @ Kota Damansara.<br>
+        - Enjoy <b>FREE DELIVERY</b> for orders above <b>RM80 within a 10km radius in Klang Valley</b>! (Standard rider rates apply for orders RM80 &amp; below or beyond 10km).<br>
+        - Bingsu includes <b>3 toppings</b>; if none are indicated, random toppings will be provided.
+      </div>
+
+      <div class="section-title">3. DIRECT PAYMENT (DUITNOW QR / BANK TRANSFER)</div>
+      <div class="payment-card">
+        <a class="btn-qr-link" href="https://drive.google.com/file/d/1KME_bI_XwtMfrkOdKK6Jtnich8KvbnKw/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          OPEN DUITNOW QR CODE (CHA CHA, KD-QR)
+        </a>
+        <div style="margin-bottom:4px;">Bank: <b>CIMB Bank Berhad</b></div>
+        <div style="margin-bottom:4px;">Account Name: <b>ORBITOUS F&amp;B SDN BHD</b></div>
+        <div class="bank-row">
+          <span>Account No.: <b>80-1128540-6</b></span>
+          <button type="button" class="btn-copy" id="copyAccBtn" onclick="copyAccountNo()">Copy Account No.</button>
+        </div>
+        <div style="font-size:12px;color:var(--olive);margin-top:8px;">
+          - Please attach your payment receipt in WhatsApp after clicking the button below.
+        </div>
+      </div>
+
+      <button type="button" class="btn-whatsapp" id="submitBtn" onclick="submitOrder()">
+        SEND ORDER &amp; RECEIPT VIA WHATSAPP (+6011-5504 3096)
+      </button>
+      <div class="status-msg" id="statusMsg" aria-live="polite"></div>
+
+      <div class="wa-fallback" id="waFallbackBox">
+        <div style="font-size:13px;font-weight:700;color:#14532D;">Order sent to log. Tap below if WhatsApp did not open:</div>
+        <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer">OPEN WHATSAPP NOW</a>
+      </div>
+    </div>
+
+    <div class="footer">Orbitous F&amp;B Sdn Bhd • 茶洽 Cha Cha Dessert Cafe • 11:00 am – 2:00 am (Last order 1:30 am)</div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+    const WA_PHONE = "601155043096";
+
+    let MENU_ITEMS = [
+      { code: "B1", category: "Signature Tea Bingsu", name: "Rou Gui 古韵斜阳 (With Any 3 Toppings)", price: 23, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B2", category: "Signature Tea Bingsu", name: "Mu Dan 露天白牡 (With Any 3 Toppings)", price: 27, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B9", category: "Japanese Tea Bingsu", name: "Matcha 抹香清影 (With Any 3 Toppings)", price: 28, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "D1", category: "Signature Drinks", name: "Date Sweety 馨甜晨露", price: 17, notes: "" },
+      { code: "W1", category: "Waffle", name: "Aurora Waffle 极光华夫", price: 22, notes: "" },
+      { code: "T1", category: "Toppings Add-On (+RM2)", name: "Pearl 珍珠 (Big / Small / Mix)", price: 2, notes: "Specify Big / Small / Mix below" }
+    ];
+
+    let GROUPED_OPTIONS_HTML = "";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildGroupedOptions() {
+      let html = '<option value="">-- Choose dessert / drink --</option>';
+      const groups = {};
+      MENU_ITEMS.forEach((item, idx) => {
+        const cat = item.category || "Menu";
+        if (!groups[cat]) groups[cat] = [];
+        groups[cat].push({ item, idx });
+      });
+
+      Object.keys(groups).forEach(cat => {
+        html += `<optgroup label="${escapeHtml(cat)}">`;
+        groups[cat].forEach(({ item, idx }) => {
+          const codePrefix = item.code ? `[${escapeHtml(item.code)}] ` : "";
+          const price = Number(item.price || 0).toFixed(2);
+          html += `<option value="${idx}">${codePrefix}${escapeHtml(item.name)} — RM ${price}</option>`;
+        });
+        html += "</optgroup>";
+      });
+      return html;
+    }
+
+    function refreshMenuDropdowns() {
+      GROUPED_OPTIONS_HTML = buildGroupedOptions();
+      document.querySelectorAll(".item-select").forEach(sel => {
+        const prev = sel.value;
+        sel.innerHTML = GROUPED_OPTIONS_HTML;
+        if (prev && MENU_ITEMS[prev]) sel.value = prev;
+      });
+      recalc();
+    }
+
+    async function loadLiveMenuFromSheet() {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("YOUR_DEPLOYMENT_ID")) return;
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?format=json`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          MENU_ITEMS = data.items;
+          if (data.pdfMenuUrl) document.getElementById("pdfMenuLink").href = data.pdfMenuUrl;
+          refreshMenuDropdowns();
+        }
+      } catch (e) {
+        // Keep fallback items if offline or blocked
+      }
+    }
+
+    function getLocalTodayStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getLocalNowTimeStr() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function setToday() {
+      const dateInput = document.getElementById("orderDate");
+      const todayStr = getLocalTodayStr();
+      dateInput.min = todayStr;
+      dateInput.value = todayStr;
+    }
+
+    function setNow() {
+      setToday();
+      document.getElementById("orderTimeSlot").value = getLocalNowTimeStr();
+    }
+
+    function formatPreferredDateTime() {
+      const dateVal = document.getElementById("orderDate").value;
+      const timeVal = document.getElementById("orderTimeSlot").value;
+      if (!dateVal && !timeVal) return "";
+      const todayStr = getLocalTodayStr();
+      const dateLabel = dateVal === todayStr ? `Today (${dateVal})` : (dateVal || "");
+      let formattedTime = timeVal || "";
+      if (timeVal && timeVal.includes(":")) {
+        const [h, min] = timeVal.split(":");
+        let hr = parseInt(h, 10);
+        const ampm = hr >= 12 ? "PM" : "AM";
+        hr = hr % 12 || 12;
+        formattedTime = `${hr}:${min} ${ampm}`;
+      }
+      return `${dateLabel} ${formattedTime}`.trim();
+    }
+
+    function getStructuredAddress() {
+      const line1 = document.getElementById("addrLine1").value.trim();
+      const line2 = document.getElementById("addrLine2").value.trim();
+      const city = document.getElementById("addrCity").value.trim();
+      const state = document.getElementById("addrState").value.trim();
+      const postcode = document.getElementById("addrPostcode").value.trim();
+      const fullAddress = [line1, line2, `${postcode} ${city}`.trim(), state].filter(Boolean).join(", ");
+      return { line1, line2, city, state, postcode, fullAddress };
+    }
+
+    function copyAccountNo() {
+      const acc = "8011285406";
+      const btn = document.getElementById("copyAccBtn");
+      const done = () => {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Account No."; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(acc).then(done).catch(done);
+      } else {
+        const tmp = document.createElement("input");
+        tmp.value = acc;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        done();
+      }
+    }
+
+    function stepQty(btnEl, delta) {
+      const input = btnEl.closest(".qty-box").querySelector(".item-qty");
+      input.value = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+      recalc();
+    }
+
+    function addItemRow() {
+      const container = document.getElementById("itemsContainer");
+      const block = document.createElement("div");
+      block.className = "item-block";
+      block.innerHTML = `
+        <div class="item-row">
+          <select class="item-select" onchange="onItemChange(this)">${GROUPED_OPTIONS_HTML}</select>
+          <div class="qty-box">
+            <button type="button" class="btn-qty" aria-label="Decrease quantity" onclick="stepQty(this, -1)">-</button>
+            <input type="number" class="item-qty" min="1" value="1" oninput="recalc()">
+            <button type="button" class="btn-qty" aria-label="Increase quantity" onclick="stepQty(this, 1)">+</button>
+          </div>
+          <input type="text" class="item-req-input" placeholder="e.g. 3 toppings (random if blank)">
+          <div class="item-mobile-meta">
+            <button type="button" class="btn-remove" aria-label="Remove item" onclick="this.closest('.item-block').remove(); recalc();">x</button>
+          </div>
+        </div>
+        <div class="item-hint"></div>
+      `;
+      container.appendChild(block);
+      recalc();
+    }
+
+    function onItemChange(selectEl) {
+      const block = selectEl.closest(".item-block");
+      const hintEl = block.querySelector(".item-hint");
+      const reqInput = block.querySelector(".item-req-input");
+      const item = MENU_ITEMS[selectEl.value];
+      if (item && item.notes) {
+        hintEl.textContent = item.notes;
+        reqInput.placeholder = item.notes;
+      } else {
+        hintEl.textContent = "";
+        reqInput.placeholder = "e.g. 3 toppings (random if blank)";
+      }
+      recalc();
+    }
+
+    function recalc() {
+      const selects = document.querySelectorAll(".item-select");
+      const qtys = document.querySelectorAll(".item-qty");
+      let subtotal = 0;
+
+      selects.forEach((sel, i) => {
+        const item = MENU_ITEMS[sel.value];
+        const qty = Math.max(0, parseInt(qtys[i].value, 10) || 0);
+        if (item && qty > 0) subtotal += Number(item.price || 0) * qty;
+      });
+
+      document.getElementById("subtotalDisplay").textContent = "RM " + subtotal.toFixed(2);
+
+      const method = document.getElementById("orderMethod").value;
+      const addrGroup = document.getElementById("addressGroup");
+      const promo = document.getElementById("promoBanner");
+
+      if (method === "Self-Pickup @ Kota Damansara") {
+        addrGroup.style.display = "none";
+        promo.textContent = "SELF-PICKUP selected at Cha Cha @ Kota Damansara (No delivery fee)";
+      } else {
+        addrGroup.style.display = "block";
+        if (subtotal > 80) {
+          promo.textContent = "FREE DELIVERY unlocked (Orders above RM80 within 10km radius in Klang Valley)";
+        } else {
+          const diff = Math.max(0.01, 80.01 - subtotal).toFixed(2);
+          promo.textContent = `3rd-Party Delivery (Lalamove / GrabExpress) — Add RM ${diff} more for FREE delivery within 10km Klang Valley.`;
+        }
+      }
+    }
+
+    function buildWhatsAppUrl(orderRef, payload) {
+      let msg = `Hi Cha Cha! I'd like to place an online order (${orderRef}):\n\n`;
+      msg += `Name: ${payload.name}\nPhone: ${payload.phone}\nMethod: ${payload.method}\nDate/Time: ${payload.time}\n`;
+      if (payload.method.startsWith("Delivery")) {
+        msg += `Address: ${payload.address}\n`;
+      }
+      msg += `\nORDER ITEMS:\n${payload.lines.join("\n")}\n\n`;
+      msg += `Item Subtotal: RM ${payload.subtotal.toFixed(2)}\nDelivery: ${payload.deliveryText}`;
+      if (payload.notes) msg += `\nGeneral Notes: ${payload.notes}`;
+      msg += `\n\nPayment: DuitNow QR / Online Bank Transfer (Attaching receipt below)`;
+      return `https://api.whatsapp.com/send?phone=${WA_PHONE}&text=${encodeURIComponent(msg)}`;
+    }
+
+    function submitOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const method = document.getElementById("orderMethod").value;
+      const dateVal = document.getElementById("orderDate").value.trim();
+      const timeSlotVal = document.getElementById("orderTimeSlot").value.trim();
+      const time = formatPreferredDateTime();
+      const addr = getStructuredAddress();
+      const notes = document.getElementById("orderNotes").value.trim();
+      const statusEl = document.getElementById("statusMsg");
+
+      const blocks = document.querySelectorAll(".item-block");
+      const lines = [];
+      let subtotal = 0;
+
+      blocks.forEach(block => {
+        const idx = block.querySelector(".item-select").value;
+        const qty = Math.max(0, parseInt(block.querySelector(".item-qty").value, 10) || 0);
+        const itemReq = block.querySelector(".item-req-input").value.trim();
+        const item = MENU_ITEMS[idx];
+        if (item && qty > 0) {
+          const lineTotal = Number(item.price || 0) * qty;
+          subtotal += lineTotal;
+          const codeTag = item.code ? `[${item.code}] ` : "";
+          const reqTag = itemReq ? ` — Request: ${itemReq}` : "";
+          lines.push(`• ${qty}x ${codeTag}${item.name} (RM ${lineTotal.toFixed(2)})${reqTag}`);
+        }
+      });
+
+      if (!name || !phone) return alert("Please fill in your Name and WhatsApp / Phone No.");
+      if (!dateVal || !timeSlotVal) return alert("Please select both a Preferred Date and Preferred Time.");
+      if (method.startsWith("Delivery")) {
+        if (!addr.line1 || !addr.city || !addr.state || !addr.postcode) {
+          return alert("Please complete Address Line 1, City / Town, State, and Postcode.");
+        }
+        if (!/^\d{5}$/.test(addr.postcode)) {
+          return alert("Please enter a valid 5-digit Malaysian postcode (e.g. 47810).");
+        }
+      }
+      if (lines.length === 0) return alert("Please select at least 1 dessert or drink item.");
+
+      const deliveryText = method === "Self-Pickup @ Kota Damansara"
+        ? "Self-Pickup @ Kota Damansara"
+        : (subtotal > 80 ? "FREE Delivery (Order >RM80 within 10km Klang Valley)" : "3rd-Party Lalamove / GrabExpress (To be quoted)");
+
+      const orderRef = "WEB-" + String(Date.now()).slice(-6);
+      const payload = {
+        orderRef, name, phone, method, time,
+        orderDate: dateVal, orderTimeSlot: timeSlotVal,
+        address: addr.fullAddress, notes, lines,
+        itemsSummary: lines.join("; "),
+        subtotal, deliveryText,
+        deliveryAndNotes: deliveryText + (notes ? " | Notes: " + notes : "")
+      };
+
+      const waUrl = buildWhatsAppUrl(orderRef, payload);
+      const fallbackBox = document.getElementById("waFallbackBox");
+      const directLink = document.getElementById("waDirectLink");
+      directLink.href = waUrl;
+      fallbackBox.style.display = "block";
+
+      if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("YOUR_DEPLOYMENT_ID")) {
+        statusEl.textContent = "Logging order to Google Sheets...";
+        fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+
+      statusEl.textContent = `Order ${orderRef} queued. Opening WhatsApp...`;
+      window.location.href = waUrl;
+    }
+
+    GROUPED_OPTIONS_HTML = buildGroupedOptions();
+    setToday();
+    addItemRow();
+    addItemRow();
+    loadLiveMenuFromSheet();
+  </script>
+</body>
+</html>
