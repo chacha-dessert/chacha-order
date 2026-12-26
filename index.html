@@ -438,10 +438,99 @@
     let MENU_ITEMS = [
       { code: "B1", category: "Signature Tea Bingsu", name: "Rou Gui 古韵斜阳 (With Any 3 Toppings)", price: 23, notes: "3 toppings included; if none indicated, random will be provided" },
       { code: "B2", category: "Signature Tea Bingsu", name: "Mu Dan 露天白牡 (With Any 3 Toppings)", price: 27, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B3", category: "Signature Tea Bingsu", name: "Long Jing 西湖雅韵 (With Any 3 Toppings)", price: 21, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B4", category: "Signature Tea Bingsu", name: "Shui Xian 溪涧仙音 (With Any 3 Toppings)", price: 23, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B5", category: "Signature Tea Bingsu", name: "Earl Grey 伯爵雪顶 (With Any 3 Toppings)", price: 24, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B6", category: "Signature Tea Bingsu", name: "White Peach Oolong 白桃乌龙 (With Any 3 Toppings)", price: 24, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B7", category: "Signature Tea Bingsu", name: "Osmanthus Oolong 桂花乌龙 (With Any 3 Toppings)", price: 23, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B8", category: "Signature Tea Bingsu", name: "Jasmine 冰雪茉香 (With Any 3 Toppings)", price: 27, notes: "3 toppings included; if none indicated, random will be provided" },
+
       { code: "B9", category: "Japanese Tea Bingsu", name: "Matcha 抹香清影 (With Any 3 Toppings)", price: 28, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B10", category: "Japanese Tea Bingsu", name: "Hojicha 焙香诗脾 (With Any 3 Toppings)", price: 28, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B11", category: "Japanese Tea Bingsu", name: "Genmaicha 玄米晨露 (With Any 3 Toppings)", price: 28, notes: "3 toppings included; if none indicated, random will be provided" },
+
+      { code: "B12", category: "Special Flavour Bingsu", name: "Thai Milk Tea 泰味冰爽 (With Any 3 Toppings)", price: 24, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B13", category: "Special Flavour Bingsu", name: "Dark Cocoa 浓情冰夜 (With Any 3 Toppings)", price: 26, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B14", category: "Special Flavour Bingsu", name: "Honey Yuzu 蜂蜜柚子 (With Any 3 Toppings)", price: 23, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B15", category: "Special Flavour Bingsu", name: "Sakura 粉色初恋 (With Any 3 Toppings)", price: 27, notes: "3 toppings included; if none indicated, random will be provided" },
+      { code: "B16", category: "Special Flavour Bingsu", name: "Pepper Mint 冰爽一夏 (With Any 3 Toppings)", price: 23, notes: "3 toppings included; if none indicated, random will be provided" },
+
       { code: "D1", category: "Signature Drinks", name: "Date Sweety 馨甜晨露", price: 17, notes: "" },
+      { code: "D2", category: "Signature Drinks", name: "Lychee Dawn 荔韵牡丹", price: 18, notes: "" },
+      { code: "D3", category: "Signature Drinks", name: "Grape Elegance 翠茗青提", price: 18, notes: "" },
+      { code: "D4", category: "Signature Drinks", name: "Lemon Breeze 柠香茉韵", price: 15, notes: "" },
+
+      { code: "D5", category: "Specialties Drinks", name: "Midnight Cocoa 夜色弥漫", price: 16, notes: "" },
+      { code: "D6", category: "Specialties Drinks", name: "Plum Grey Bliss 馨果灰韵", price: 11, notes: "" },
+      { code: "D7", category: "Specialties Drinks", name: "Minty Berry 幽香薄影", price: 14, notes: "" },
+      { code: "D8", category: "Specialties Drinks", name: "Blackcurrant Bliss 黑加蜜柚", price: 13, notes: "" },
+      { code: "D9", category: "Specialties Drinks", name: "Divine Mango 杨枝甘露", price: 14, notes: "" },
+
+      { code: "D10", category: "Japanese Tea Series", name: "Matcha Latte 抹茶拿铁", price: 15, notes: "" },
+      { code: "D11", category: "Japanese Tea Series", name: "Hojicha Latte 焙茶拿铁", price: 15, notes: "" },
+      { code: "D12", category: "Japanese Tea Series", name: "Genmaicha Latte 玄米茶拿铁", price: 15, notes: "" },
+
+      { code: "D13", category: "Sparkling Series", name: "Sakura Sparkle 紫霞微澜", price: 13, notes: "" },
+      { code: "D14", category: "Sparkling Series", name: "Citrus Fizz 蜜柚清泉", price: 14, notes: "" },
+      { code: "D15", category: "Sparkling Series", name: "Zesty Passion 百香泡影", price: 14, notes: "" },
+
+      { code: "D16", category: "Pure Tea Series", name: "Serenity Brew (Hot) 宁静茶(热)", price: 15, notes: "Specify tea base (a-j) in request below" },
+      { code: "D17", category: "Pure Tea Series", name: "Osmanthus Serenity 桂香雅韵", price: 11, notes: "" },
+      { code: "D18", category: "Pure Tea Series", name: "Golden Aroma 金色清香", price: 11, notes: "" },
+      { code: "D19", category: "Pure Tea Series", name: "Goji Spring 云顶灵露", price: 12, notes: "" },
+
+      { code: "D20", category: "Milk Tea Series", name: "Rou Gui Charm 肉桂魅影", price: 17, notes: "" },
+      { code: "D21", category: "Milk Tea Series", name: "Shui Xian Nostalgia 香韵时光", price: 17, notes: "" },
+      { code: "D22", category: "Milk Tea Series", name: "Floral Bliss 清香逸品", price: 14, notes: "" },
+      { code: "D23", category: "Milk Tea Series", name: "Peach Mist Oolong 桃影乌龙", price: 14, notes: "" },
+      { code: "D24", category: "Milk Tea Series", name: "Jasmine Brew 茉莉清醇", price: 14, notes: "" },
+
+      { code: "F1", category: "Fruit Tea Series", name: "Citrus Blossom 清雅果香", price: 21, notes: "" },
+      { code: "F2", category: "Fruit Tea Series", name: "Floral Essence 花果芬芳", price: 21, notes: "" },
+      { code: "F3", category: "Fruit Tea Series", name: "Earl's Harmony 果香红韵", price: 18, notes: "" },
+      { code: "F4", category: "Fruit Tea Series", name: "Plum Infusion 梅香桂韵", price: 17, notes: "" },
+      { code: "F5", category: "Fruit Tea Series", name: "Peach Velvet 桃柠清韵", price: 18, notes: "" },
+
+      { code: "G1", category: "Gelato", name: "Gelato Per Scoop (Cone / Cup)", price: 15, notes: "Specify Cone/Cup & showcase flavour below" },
+      { code: "G2", category: "Gelato", name: "Gelato Party (3 Scoops) 冰淇淋派对", price: 25, notes: "Specify 3 showcase flavours below" },
+      { code: "G3", category: "Gelato", name: "Brownie Gelato 布朗尼冰淇淋", price: 15, notes: "" },
+
+      { code: "K1", category: "Real Fruit Ice Cream", name: "Ice Cream Base (Less Sweet) + Fruit Choice", price: 14, notes: "Specify fruit choice below" },
+      { code: "K2", category: "Real Fruit Ice Cream", name: "Yogurt Base (Probiotic Rich) + Fruit Choice", price: 15, notes: "Specify fruit choice below" },
+      { code: "K3", category: "Real Fruit Ice Cream", name: "Gelato Base (95% Fat Free) + Fruit Choice", price: 17, notes: "Specify fruit choice below" },
+
       { code: "W1", category: "Waffle", name: "Aurora Waffle 极光华夫", price: 22, notes: "" },
-      { code: "T1", category: "Toppings Add-On (+RM2)", name: "Pearl 珍珠 (Big / Small / Mix)", price: 2, notes: "Specify Big / Small / Mix below" }
+      { code: "W2", category: "Waffle", name: "Taro Fantasy 香芋狂想", price: 15, notes: "" },
+      { code: "W2-G", category: "Waffle", name: "Taro Fantasy 香芋狂想 (+ Add-On Gelato)", price: 20, notes: "Includes +RM5 Add-On Gelato" },
+      { code: "W3", category: "Waffle", name: "Cocoa Fiesta 黑巧狂欢", price: 15, notes: "" },
+      { code: "W3-G", category: "Waffle", name: "Cocoa Fiesta 黑巧狂欢 (+ Add-On Gelato)", price: 20, notes: "Includes +RM5 Add-On Gelato" },
+      { code: "W4", category: "Waffle", name: "Flossy Adventure 肉松奇遇", price: 17, notes: "" },
+
+      { code: "P1", category: "Solo Power Up Combo", name: "Golden Peanut 香浓花生 + Hot Drink", price: 12, notes: "Specify Hot Drink (H1-H5) below" },
+      { code: "P2", category: "Solo Power Up Combo", name: "Classic Kaya 班兰加椰 + Hot Drink", price: 12, notes: "Specify Hot Drink (H1-H5) below" },
+      { code: "P3", category: "Solo Power Up Combo", name: "Midnight Blueberry 蓝莓果酱 + Hot Drink", price: 12, notes: "Specify Hot Drink (H1-H5) below" },
+      { code: "P4", category: "Solo Power Up Combo", name: "White Chocolate 白巧克力 + Hot Drink", price: 14, notes: "Specify Hot Drink (H1-H5) below" },
+      { code: "P5", category: "Solo Power Up Combo", name: "Wild Mulberry 桑葚果酱 + Hot Drink", price: 14, notes: "Specify Hot Drink (H1-H5) below" },
+      { code: "P6", category: "Solo Power Up Combo", name: "Pistachio Dream 开心果 + Hot Drink", price: 20, notes: "Specify Hot Drink (H1-H5) below" },
+
+      { code: "T1", category: "Toppings Add-On (+RM2)", name: "Pearl 珍珠 (Big / Small / Mix)", price: 2, notes: "Specify Big / Small / Mix below" },
+      { code: "T2", category: "Toppings Add-On (+RM2)", name: "Osmanthus Ball 桂花球", price: 2, notes: "Extra topping add-on" },
+      { code: "T3", category: "Toppings Add-On (+RM2)", name: "Sakura Ball 樱花球", price: 2, notes: "Extra topping add-on" },
+      { code: "T4", category: "Toppings Add-On (+RM2)", name: "Nata De Coco 椰果", price: 2, notes: "Extra topping add-on" },
+      { code: "T5", category: "Toppings Add-On (+RM2)", name: "Water Chestnut Pop 马蹄爆爆", price: 2, notes: "Extra topping add-on" },
+      { code: "T6", category: "Toppings Add-On (+RM2)", name: "Black Sesame Pop 黑芝麻爆爆", price: 2, notes: "Extra topping add-on" },
+      { code: "T7", category: "Toppings Add-On (+RM2)", name: "Peach Pop 桃子爆爆", price: 2, notes: "Extra topping add-on" },
+      { code: "T8", category: "Toppings Add-On (+RM2)", name: "Taro Pop 芋泥爆爆", price: 2, notes: "Extra topping add-on" },
+      { code: "T9", category: "Toppings Add-On (+RM2)", name: "Tea Jelly 茶冻", price: 2, notes: "Extra topping add-on" },
+      { code: "T10", category: "Toppings Add-On (+RM2)", name: "Taro Ball 芋圆", price: 2, notes: "Extra topping add-on" },
+      { code: "T11", category: "Toppings Add-On (+RM2)", name: "Red Bean Paste 红豆泥", price: 2, notes: "Extra topping add-on" },
+      { code: "T12", category: "Toppings Add-On (+RM2)", name: "Lemon Sago 柠檬西米", price: 2, notes: "Extra topping add-on" },
+      { code: "T13", category: "Toppings Add-On (+RM2)", name: "Honey Chia Seed 蜂蜜奇亚籽", price: 2, notes: "Extra topping add-on" },
+      { code: "T14", category: "Toppings Add-On (+RM2)", name: "Sliced Almond 杏仁片", price: 2, notes: "Extra topping add-on" },
+      { code: "T15", category: "Toppings Add-On (+RM2)", name: "Chox Pop 巧克力脆球", price: 2, notes: "Extra topping add-on" },
+      { code: "T16", category: "Toppings Add-On (+RM2)", name: "Cornflakes 玉米片", price: 2, notes: "Extra topping add-on" },
+      { code: "T17", category: "Toppings Add-On (+RM2)", name: "Chopped Hawthorn 山楂碎", price: 2, notes: "Extra topping add-on" },
+      { code: "T18", category: "Toppings Add-On (+RM2)", name: "Red Glutinous Rice 血糯米", price: 2, notes: "Extra topping add-on" }
     ];
 
     let GROUPED_OPTIONS_HTML = "";
@@ -497,7 +586,7 @@
           refreshMenuDropdowns();
         }
       } catch (e) {
-        // Keep fallback items if offline or blocked
+        // Keep full fallback menu if offline or blocked
       }
     }
 
