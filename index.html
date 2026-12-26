@@ -575,18 +575,60 @@
       recalc();
     }
 
+    function applyLiveMenuPayload(data) {
+      if (!data || !data.ok || !Array.isArray(data.items) || data.items.length === 0) return false;
+      MENU_ITEMS = data.items;
+      if (data.pdfMenuUrl) document.getElementById("pdfMenuLink").href = data.pdfMenuUrl;
+      refreshMenuDropdowns();
+      const statusEl = document.getElementById("statusMsg");
+      if (statusEl) statusEl.textContent = `Live menu synced (${data.items.length} items from Sheet).`;
+      return true;
+    }
+
+    function loadMenuViaJsonp() {
+      return new Promise((resolve) => {
+        const cbName = "chaChaMenuCb_" + Date.now();
+        let script = null;
+        const timer = setTimeout(() => {
+          cleanup();
+          resolve(false);
+        }, 6000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script && script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(applyLiveMenuPayload(data));
+        };
+
+        script = document.createElement("script");
+        script.src = `${APPS_SCRIPT_URL}?format=json&callback=${cbName}&_=${Date.now()}`;
+        script.onerror = () => {
+          cleanup();
+          resolve(false);
+        };
+        document.body.appendChild(script);
+      });
+    }
+
     async function loadLiveMenuFromSheet() {
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("YOUR_DEPLOYMENT_ID")) return;
+      const statusEl = document.getElementById("statusMsg");
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?format=json`, { cache: "no-store" });
+        const res = await fetch(`${APPS_SCRIPT_URL}?format=json&_=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
-        if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
-          MENU_ITEMS = data.items;
-          if (data.pdfMenuUrl) document.getElementById("pdfMenuLink").href = data.pdfMenuUrl;
-          refreshMenuDropdowns();
-        }
+        if (applyLiveMenuPayload(data)) return;
       } catch (e) {
-        // Keep full fallback menu if offline or blocked
+        // Fall through to JSONP
+      }
+
+      const ok = await loadMenuViaJsonp();
+      if (!ok && statusEl) {
+        statusEl.textContent = "Showing offline backup menu (could not reach live Sheet menu).";
       }
     }
 
